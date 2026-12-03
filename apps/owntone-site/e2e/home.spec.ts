@@ -32,6 +32,22 @@ test.describe("pre-launch page", () => {
   });
 });
 
+test.describe("hum horizon", () => {
+  for (const width of [1024, 1920]) {
+    test(`is horizontally centered at ${width}px`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto("/");
+      const images = page.locator('[aria-hidden="true"] img:visible');
+      await expect(images).toHaveCount(2);
+      for (const img of await images.all()) {
+        const box = (await img.boundingBox())!;
+        const right = width - (box.x + box.width);
+        expect(Math.abs(box.x - right)).toBeLessThan(1);
+      }
+    });
+  }
+});
+
 test.describe("legal pages", () => {
   test("privacy policy deep link and table of contents", async ({ page }) => {
     await page.goto("/privacy");

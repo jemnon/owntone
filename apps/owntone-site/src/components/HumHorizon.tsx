@@ -10,18 +10,21 @@ const layer = css({ position: "absolute", display: "block", maxW: "none" });
 /**
  * Decorative "hum horizon": the logo's bars swelling across the page, with a faint reflection
  * under the horizon cut. Geometry is proportional to the Figma frames (1440 × 400, 390 × 220).
+ *
+ * Images get explicit width/height rather than `inset`: an absolutely positioned <img> keeps its
+ * intrinsic width instead of stretching between left/right, so it would only be centered at 1440px.
  */
 export function HumHorizon() {
   return (
     <div aria-hidden="true" className={css({ w: "full" })}>
       <div className={css({ display: { base: "none", md: "block" } })}>
         <div className={frame} style={{ aspectRatio: "1440 / 400" }}>
-          <img src={horizonTop} alt="" className={layer} style={{ inset: "5% 0.4% 20% 0.4%" }} />
+          <img src={horizonTop} alt="" className={layer} style={{ left: "0.4%", top: "5%", width: "99.2%", height: "75%" }} />
           <img
             src={horizonReflection}
             alt=""
             className={layer}
-            style={{ inset: "85% 0.4% -26.25% 0.4%" }}
+            style={{ left: "0.4%", top: "85%", width: "99.2%", height: "41.25%" }}
           />
         </div>
       </div>
@@ -31,13 +34,13 @@ export function HumHorizon() {
             src={horizonTopMobile}
             alt=""
             className={layer}
-            style={{ inset: "6.36% 1.1% 25.45% 1.1%" }}
+            style={{ left: "1.1%", top: "6.36%", width: "97.8%", height: "68.19%" }}
           />
           <img
             src={horizonReflectionMobile}
             alt=""
             className={layer}
-            style={{ inset: "80% 1.1% -17.73% 1.1%" }}
+            style={{ left: "1.1%", top: "80%", width: "97.8%", height: "37.73%" }}
           />
         </div>
       </div>
