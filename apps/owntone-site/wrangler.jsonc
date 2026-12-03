@@ -1,0 +1,15 @@
+{
+  // Cloudflare Workers static assets deployment for https://owntone.app
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "owntone-site",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    // Serve index.html for unknown paths so TanStack Router can handle client-side routes.
+    "not_found_handling": "single-page-application"
+  },
+  "routes": [
+    { "pattern": "owntone.app", "custom_domain": true },
+    { "pattern": "www.owntone.app", "custom_domain": true }
+  ]
+}

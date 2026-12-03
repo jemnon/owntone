@@ -1,0 +1,15 @@
+{
+  "name": "@owntone/jest-config",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./react": "./react.js",
+    "./style-mock": "./style-mock.cjs",
+    "./file-mock": "./file-mock.cjs"
+  },
+  "dependencies": {
+    "@swc/core": "^1.16.22",
+    "@swc/jest": "^0.2.39"
+  }
+}
