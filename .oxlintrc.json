@@ -25,10 +25,12 @@
       {
         "allow": [
           "**/*.css",
-          "@testing-library/jest-dom"
+          "@testing-library/jest-dom",
+          "@fontsource-variable/*"
         ]
       }
-    ]
+    ],
+    "jsx-a11y/prefer-tag-over-role": "off"
   },
   "ignorePatterns": [
     "**/dist/**",
@@ -36,6 +38,8 @@
     "**/playwright-report/**",
     "**/test-results/**",
     "**/routeTree.gen.ts",
-    "**/.wrangler/**"
+    "**/.wrangler/**",
+    "**/styled-system/generated/**",
+    "**/storybook-static/**"
   ]
 }

@@ -16,15 +16,22 @@
     },
     "dev": {
       "cache": false,
-      "persistent": true
+      "persistent": true,
+      "dependsOn": [
+        "^build"
+      ]
     },
     "lint": {},
     "typecheck": {
       "dependsOn": [
-        "^typecheck"
+        "^build"
       ]
     },
-    "test": {},
+    "test": {
+      "dependsOn": [
+        "^build"
+      ]
+    },
     "test:e2e": {
       "dependsOn": [
         "build"
@@ -44,8 +51,30 @@
       "cache": false
     },
     "test:coverage": {
+      "dependsOn": [
+        "^build"
+      ],
       "outputs": [
         "coverage/**"
+      ]
+    },
+    "storybook": {
+      "dependsOn": [
+        "^build"
+      ],
+      "cache": false,
+      "persistent": true
+    },
+    "build-storybook": {
+      "dependsOn": [
+        "^build"
+      ],
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "$TURBO_ROOT$/packages/panda-preset/src/**"
+      ],
+      "outputs": [
+        "storybook-static/**"
       ]
     }
   }
