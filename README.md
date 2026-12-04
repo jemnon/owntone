@@ -74,9 +74,23 @@ Pages: `/` (pre-launch + waitlist), `/privacy`, `/health-privacy`.
 Routes are file-based: add a file under `apps/owntone-site/src/routes/` and the router
 plugin regenerates `src/routeTree.gen.ts` (committed, so typecheck works without a build).
 
-The waitlist form posts to `/api/waitlist`, which doesn't exist yet. Until an endpoint is added,
-signups show the form's error message rather than being dropped silently. See
-`apps/owntone-site/src/lib/waitlist.ts`.
+### Waitlist
+
+The waitlist form posts to `/api/waitlist`, handled by the site's Worker
+(`apps/owntone-site/worker/waitlist.ts`). The Worker validates and lowercases the email,
+limits each IP to 5 signups a minute, and inserts it into the Supabase `public.waitlist` table.
+The response is the same whether or not the address was already on the list.
+
+- **Table:** `supabase/migrations/*_create_waitlist.sql`. RLS is on with no policies, and
+  `anon`/`authenticated` have no grants, so only the secret key can read or write it.
+  Apply new migrations with `supabase db push`.
+- **Secret key:** never committed and never sent to the browser. Set it once per environment:
+  `npx wrangler secret put SUPABASE_SECRET_KEY` (run in `apps/owntone-site`). For
+  `npm run cf:dev`, copy `.dev.vars.example` to `.dev.vars`.
+- **Reading the list:** Supabase dashboard → Table Editor → `waitlist`, or export it as CSV
+  when you're ready to send the launch email.
+- `npm run dev` (Vite) has no Worker, so the form shows its error there. Use
+  `npm run build && npm run cf:dev -w owntone-site` to test signups locally.
 
 Deploy:
 
