@@ -1,0 +1,3 @@
+# Copy to .dev.vars (gitignored) for `npm run cf:dev -w owntone-site`.
+# Supabase dashboard → Project Settings → API Keys → Secret keys.
+SUPABASE_SECRET_KEY=sb_secret_...
