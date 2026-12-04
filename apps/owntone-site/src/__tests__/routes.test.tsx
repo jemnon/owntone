@@ -12,6 +12,19 @@ describe("home (pre-launch)", () => {
     expect(screen.getByRole("button", { name: "Join the waitlist" })).toBeInTheDocument();
   });
 
+  it("links to the Owntone social profiles", async () => {
+    await renderWithRouter("/");
+    const social = await screen.findByRole("navigation", { name: "Social" });
+    expect(within(social).getByRole("link", { name: "Instagram" })).toHaveAttribute(
+      "href",
+      "https://www.instagram.com/owntoneapp",
+    );
+    expect(within(social).getByRole("link", { name: "TikTok" })).toHaveAttribute(
+      "href",
+      "https://www.tiktok.com/@owntoneapp",
+    );
+  });
+
   it("links to the legal pages from the footer", async () => {
     await renderWithRouter("/");
     const legal = await screen.findByRole("navigation", { name: "Legal" });
