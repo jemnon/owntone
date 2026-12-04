@@ -1,0 +1,40 @@
+{
+  "name": "@owntone/styled-system",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Panda CSS runtime (css, patterns, recipes, tokens) generated from @owntone/panda-preset. Run `npm run build` to regenerate.",
+  "exports": {
+    "./css": {
+      "types": "./generated/css/index.d.ts",
+      "default": "./generated/css/index.js"
+    },
+    "./jsx": {
+      "types": "./generated/jsx/index.d.ts",
+      "default": "./generated/jsx/index.js"
+    },
+    "./patterns": {
+      "types": "./generated/patterns/index.d.ts",
+      "default": "./generated/patterns/index.js"
+    },
+    "./recipes": {
+      "types": "./generated/recipes/index.d.ts",
+      "default": "./generated/recipes/index.js"
+    },
+    "./tokens": {
+      "types": "./generated/tokens/index.d.ts",
+      "default": "./generated/tokens/index.js"
+    },
+    "./types": {
+      "types": "./generated/types/index.d.ts"
+    },
+    "./styles.css": "./generated/styles.css"
+  },
+  "scripts": {
+    "build": "panda codegen --clean"
+  },
+  "devDependencies": {
+    "@owntone/panda-preset": "^0.0.0",
+    "@pandacss/dev": "^1.12.3"
+  }
+}

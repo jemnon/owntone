@@ -1,0 +1,31 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Introduction" />
+
+# Owntone design system
+
+Tokens and components for Owntone on the web, built with [Panda CSS](https://panda-css.com).
+The source of truth is the **Owntone · Design System** Figma file. The website screens live in **Owntone · Website**.
+
+## Packages
+
+| Package | What it holds |
+| --- | --- |
+| `@owntone/panda-preset` | Tokens (primitives, semantic light/dark colors, type, spacing, radius, elevation) and recipes |
+| `@owntone/styled-system` | Generated Panda runtime: `css`, `cx`, patterns, recipes, `token` |
+| `@owntone/ui` | React components (this Storybook) |
+
+## Using it in an app
+
+1. Add `@owntone/panda-preset` to `presets` in the app's `panda.config.ts`, set `importMap: "@owntone/styled-system"`, and include `../../packages/ui/src/**/*.{ts,tsx}` so component styles get extracted.
+2. Import styles from `@owntone/styled-system/css` and components from `@owntone/ui`.
+3. Set `data-theme="dark"` (or `"light"`) on any element to switch the semantic colors for that subtree.
+
+Use the **Theme** toolbar control above to preview every story in light (cream) and dark (night).
+
+## Principles from the kit
+
+- Design with **semantic tokens** (`bg.canvas`, `text.secondary`, `accent.default`), never primitives.
+- **Prominent** buttons are the one primary action per screen.
+- Content surfaces are opaque. Glass is reserved for floating controls.
+- Gold (`reward.gold`) is reserved for rewards.
