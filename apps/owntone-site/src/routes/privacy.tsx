@@ -141,10 +141,10 @@ const sections: LegalSection[] = [
           </>,
           <>
             <B>In your Owntone account:</B> if you sign in, your profile, sessions, check-ins and settings are
-            stored with Supabase, our database provider, on servers in [REGION].
+            stored with Supabase, our database provider, on servers in the United States (Ohio).
           </>,
           <>
-            <B>Waitlist emails</B> are stored with [EMAIL PROVIDER].
+            <B>Waitlist emails</B> are stored with Supabase too.
           </>,
         ]}
       />
@@ -162,14 +162,17 @@ const sections: LegalSection[] = [
         <DataTable
           columns={["Provider", "What they do for us", "Information involved"]}
           rows={[
-            ["Supabase", "Database, sign-in and storage", "Account details, profile, sessions, check-ins"],
+            [
+              "Supabase",
+              "Database, sign-in, storage and the waitlist",
+              "Account details, profile, sessions, check-ins, waitlist email addresses",
+            ],
             [
               "Apple",
               "Sign in with Apple, App Store payments, Apple Health, notifications",
               "Account and subscription information",
             ],
             ["Google", "Google Sign-In", "Name and email address"],
-            ["[EMAIL PROVIDER]", "Waitlist and launch emails", "Email address"],
             ["Cloudflare", "Hosting and protecting owntone.app", "Website request information"],
           ]}
         />
@@ -344,7 +347,7 @@ function PrivacyPage() {
   return (
     <LegalPage
       title="Privacy Policy"
-      effectiveDate="[EFFECTIVE DATE]"
+      effectiveDate="December 16, 2026"
       intro={
         <>
           <p>
