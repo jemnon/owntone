@@ -1,14 +1,14 @@
 /**
  * POST /api/waitlist: stores a launch-waitlist signup in Supabase (`public.waitlist`).
  *
- * The secret key only ever lives in this Worker (a `wrangler secret`), never in the browser.
+ * The secret key only ever lives in this Worker (a Worker secret), never in the browser.
  * Responses never reveal whether an address was already on the list.
  */
 
 export interface WaitlistEnv {
-  /** e.g. https://<ref>.supabase.co (plain var in wrangler.jsonc) */
+  /** e.g. https://<ref>.supabase.co (text binding in cloudflare.config.ts) */
   SUPABASE_URL: string;
-  /** Supabase secret key (`sb_secret_…`) or legacy service_role JWT. `wrangler secret put`. */
+  /** Supabase secret key (`sb_secret_…`) or legacy service_role JWT. Set with `cf workers secrets update`. */
   SUPABASE_SECRET_KEY: string;
   /** Workers Rate Limiting binding; optional so local tests can omit it. */
   WAITLIST_LIMITER?: RateLimit;

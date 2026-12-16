@@ -39,6 +39,7 @@
     "**/test-results/**",
     "**/routeTree.gen.ts",
     "**/.wrangler/**",
+    "**/.cloudflare/**",
     "**/styled-system/generated/**",
     "**/storybook-static/**"
   ]

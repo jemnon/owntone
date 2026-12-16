@@ -3,6 +3,7 @@ dist
 coverage
 .turbo
 .wrangler
+.cloudflare
 .dev.vars*
 !.dev.vars.example
 .env*

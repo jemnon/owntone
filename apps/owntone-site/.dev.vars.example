@@ -1,3 +1,4 @@
-# Copy to .dev.vars (gitignored) for `npm run cf:dev -w owntone-site`.
+# Copy to .dev.vars (gitignored) for `npm run dev -w owntone-site` (cf dev).
 # Supabase dashboard → Project Settings → API Keys → Secret keys.
+# Local signups go to the real Supabase project set in cloudflare.config.ts.
 SUPABASE_SECRET_KEY=sb_secret_...

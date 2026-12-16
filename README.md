@@ -30,7 +30,7 @@ Run from the repo root (Turborepo runs each task across all workspaces):
 
 | Command                   | What it does                                         |
 | ------------------------- | ---------------------------------------------------- |
-| `npm run dev`             | Start dev servers                                    |
+| `npm run dev`             | Start dev servers (`cf dev` for owntone-site)        |
 | `npm run storybook`       | Storybook for the design system on :6006             |
 | `npm run build`           | Production builds (generates the styled-system first)|
 | `npm run build-storybook` | Static Storybook in `packages/ui/storybook-static`   |
@@ -58,16 +58,23 @@ pages both read this file, so the docs can't drift from the code.
   `packages/ui/src` so component styles are extracted into the app's CSS.
 - Use semantic tokens (`bg.canvas`, `text.secondary`, `accent.default`) rather than primitives. Set
   `data-theme="dark"` or `data-theme="light"` on any element to switch a subtree's appearance.
-- Panda is pinned to 1.x and Storybook to 10.x because Panda 2 and Storybook 11 need Node 22.12+,
-  and this repo runs on Node 20.19.
+- Panda is pinned to 1.x and Storybook to 10.x, chosen while the repo was on Node 20. Now that it
+  runs on Node 22 they can be upgraded.
 
 ## owntone-site and Cloudflare
 
-`apps/owntone-site` is a single-page app served by Cloudflare Workers static assets
-(`apps/owntone-site/wrangler.jsonc`). Unknown paths fall back to `index.html` so
-TanStack Router can resolve client-side routes. The `routes` entries attach the Worker
-to the `owntone.app` and `www.owntone.app` custom domains. Those domains must be zones in
-the same Cloudflare account.
+`apps/owntone-site` is deployed to Cloudflare Workers with the [`cf` CLI](https://developers.cloudflare.com/cf/).
+Its configuration is `apps/owntone-site/cloudflare.config.ts`:
+
+- The Vite build is served as static assets. Unknown paths fall back to `index.html`
+  (`notFoundHandling: "single-page-application"`) so TanStack Router can resolve client-side routes.
+- Only `/api/*` runs the Worker (`worker/index.ts`); everything else is served straight from assets.
+- `domains` attaches the Worker to `owntone.app` and `www.owntone.app` on deploy. Those domains
+  must be zones in the same Cloudflare account and must not have conflicting DNS records.
+- The Cloudflare Vite plugin (`vite.config.ts`) reads this file, so `cf dev` and `vite preview` run
+  the Worker in the Workers runtime, and `cf build` writes Build Output to `.cloudflare/output`.
+
+`cf migrate` can't convert TanStack Router projects yet, so this config was written by hand.
 
 Pages: `/` (pre-launch + waitlist), `/privacy`, `/health-privacy`.
 
@@ -83,20 +90,22 @@ The response is the same whether or not the address was already on the list.
 
 - **Table:** `supabase/migrations/*_create_waitlist.sql`. RLS is on with no policies, and
   `anon`/`authenticated` have no grants, so only the secret key can read or write it.
-  Apply new migrations with `supabase db push`.
-- **Secret key:** never committed and never sent to the browser. Set it once per environment:
-  `npx wrangler secret put SUPABASE_SECRET_KEY` (run in `apps/owntone-site`). For
-  `npm run cf:dev`, copy `.dev.vars.example` to `.dev.vars`.
+  Apply new migrations with `supabase db push --remote`.
+- **Secret key:** never committed and never sent to the browser. Set it once after the first
+  deploy, in the dashboard (Workers → owntone-site → Settings → Variables and Secrets, type
+  *Secret*) or with `cf workers secrets update SUPABASE_SECRET_KEY --worker owntone-site`.
+  Later deploys keep it.
+- **Local development:** copy `.dev.vars.example` to `.dev.vars` and run `npm run dev -w owntone-site`
+  (`cf dev`). `SUPABASE_URL` comes from `cloudflare.config.ts`, so local signups go to the real
+  Supabase project.
 - **Reading the list:** Supabase dashboard → Table Editor → `waitlist`, or export it as CSV
   when you're ready to send the launch email.
-- `npm run dev` (Vite) has no Worker, so the form shows its error there. Use
-  `npm run build && npm run cf:dev -w owntone-site` to test signups locally.
 
 Deploy:
 
 ```sh
-npx wrangler login        # once
-npm run deploy
+npx cf auth login         # once (cf doesn't reuse a Wrangler login)
+npm run deploy            # builds, lints, typechecks and tests, then `cf deploy --prebuilt`
 ```
 
 Run e2e against production with `PLAYWRIGHT_BASE_URL=https://owntone.app npm run test:e2e`.
