@@ -143,7 +143,7 @@ function HealthPrivacyPage() {
     <LegalPage
       title="Consumer Health Data Privacy Policy"
       titleMaxWidth="900px"
-      effectiveDate="[EFFECTIVE DATE]"
+      effectiveDate="December 16, 2026"
       intro={
         <p>
           This policy explains how Owntone, LLC ("Owntone") handles consumer health data, as defined by
