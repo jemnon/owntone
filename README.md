@@ -91,21 +91,37 @@ The response is the same whether or not the address was already on the list.
 - **Table:** `supabase/migrations/*_create_waitlist.sql`. RLS is on with no policies, and
   `anon`/`authenticated` have no grants, so only the secret key can read or write it.
   Apply new migrations with `supabase db push --remote`.
-- **Secret key:** never committed and never sent to the browser. Set it once after the first
-  deploy, in the dashboard (Workers → owntone-site → Settings → Variables and Secrets, type
-  *Secret*) or with `cf workers secrets update SUPABASE_SECRET_KEY --worker owntone-site`.
-  Later deploys keep it.
+- **Secret key:** never committed and never sent to the browser. It's uploaded with the first
+  deploy (see below) and kept by every later deploy. To change it, use the dashboard
+  (Workers → owntone-site → Settings → Variables and Secrets, type *Secret*) or
+  `cf workers secrets update SUPABASE_SECRET_KEY --worker owntone-site`.
 - **Local development:** copy `.dev.vars.example` to `.dev.vars` and run `npm run dev -w owntone-site`
   (`cf dev`). `SUPABASE_URL` comes from `cloudflare.config.ts`, so local signups go to the real
   Supabase project.
 - **Reading the list:** Supabase dashboard → Table Editor → `waitlist`, or export it as CSV
   when you're ready to send the launch email.
 
-Deploy:
+### Deploy
 
 ```sh
 npx cf auth login         # once (cf doesn't reuse a Wrangler login)
 npm run deploy            # builds, lints, typechecks and tests, then `cf deploy --prebuilt`
 ```
+
+**First deploy of a new Worker.** `SUPABASE_SECRET_KEY` is a required secret, and a secret can't be
+set on a Worker that doesn't exist yet, so the first `npm run deploy` stops with "required secrets
+have not been set". Upload the key with that deploy instead. In your own terminal (it prompts for
+the key without echoing it or saving it to shell history):
+
+```sh
+npm run deploy            # builds; the upload step fails on a brand-new Worker
+cd apps/owntone-site
+read -rs "KEY?Paste SUPABASE_SECRET_KEY: " && echo   # zsh; in bash: read -rsp "Paste ...: " KEY
+f=$(mktemp) && printf '{"SUPABASE_SECRET_KEY":"%s"}\n' "$KEY" > "$f" && unset KEY
+npx cf deploy --prebuilt --secrets-file "$f"; rm -f "$f"
+```
+
+The file is JSON because `cf` expands `$` in `.env`-format secrets files. After this, plain
+`npm run deploy` works and keeps the secret.
 
 Run e2e against production with `PLAYWRIGHT_BASE_URL=https://owntone.app npm run test:e2e`.
