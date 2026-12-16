@@ -2,7 +2,7 @@
   "name": "owntone",
   "private": true,
   "engines": {
-    "node": ">=20.19"
+    "node": ">=22.23.0"
   },
   "scripts": {
     "dev": "turbo run dev",
@@ -15,7 +15,7 @@
     "storybook": "turbo run storybook --filter=@owntone/ui",
     "build-storybook": "turbo run build-storybook"
   },
-  "packageManager": "npm@10.8.2",
+  "packageManager": "npm@12.2.3",
   "workspaces": [
     "apps/*",
     "packages/*"
