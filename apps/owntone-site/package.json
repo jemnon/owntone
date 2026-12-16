@@ -26,6 +26,7 @@
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
+    "@cloudflare/workers-types": "^4.20260702.1",
     "@owntone/jest-config": "^0.0.0",
     "@owntone/panda-preset": "^0.0.0",
     "@owntone/typescript-config": "^0.0.0",

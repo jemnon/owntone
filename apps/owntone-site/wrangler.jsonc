@@ -1,13 +1,32 @@
 {
-  // Cloudflare Workers static assets deployment for https://owntone.app
+  // Cloudflare Worker + static assets for https://owntone.app
   "$schema": "../../node_modules/wrangler/config-schema.json",
   "name": "owntone-site",
-  "compatibility_date": "2026-12-01",
+  "main": "./worker/index.ts",
+  // Newest date the local runtime in wrangler 4.86 supports; raise it when wrangler is upgraded.
+  "compatibility_date": "2026-05-03",
   "assets": {
     "directory": "./dist",
+    "binding": "ASSETS",
     // Serve index.html for unknown paths so TanStack Router can handle client-side routes.
-    "not_found_handling": "single-page-application"
+    "not_found_handling": "single-page-application",
+    // Only API requests run the Worker; everything else is served straight from assets.
+    "run_worker_first": ["/api/*"]
   },
+  "vars": {
+    "SUPABASE_URL": "https://rmczqgfogvniuearmdju.supabase.co"
+    // SUPABASE_SECRET_KEY is a secret: `npx wrangler secret put SUPABASE_SECRET_KEY`
+    // (locally: apps/owntone-site/.dev.vars, which is gitignored).
+  },
+  "ratelimits": [
+    {
+      // 5 waitlist signups per minute per IP address.
+      "name": "WAITLIST_LIMITER",
+      "namespace_id": "1001",
+      "simple": { "limit": 5, "period": 60 }
+    }
+  ],
+  "observability": { "enabled": true },
   "routes": [
     { "pattern": "owntone.app", "custom_domain": true },
     { "pattern": "www.owntone.app", "custom_domain": true }
